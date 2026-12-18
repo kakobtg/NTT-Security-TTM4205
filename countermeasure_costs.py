@@ -18,7 +18,6 @@ class Rng:
         return random.getrandbits(k)
 
     def below(self, n):
-        """Uniform integer in [0, n) by rejection sampling."""
         if n <= 1:
             return 0
         k = (n - 1).bit_length()
