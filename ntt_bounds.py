@@ -25,7 +25,6 @@ def i16(x):
 
 
 def to_int16_wrap(x):
-    """Truncate to the low 16 bits, as (int16_t) does."""
     x &= 0xFFFF
     return x - (1 << 16) if x >= (1 << 15) else x
 
@@ -55,7 +54,6 @@ def centered(x):
     return x - Q if x > Q // 2 else x
 
 
-# zetas[i] = MONT * 17^brv7(i) mod q, as generated in the reference code
 ZETAS = [centered(MONT * pow(17, brv7(i), Q)) for i in range(128)]
 assert ZETAS[:2] == [-1044, -758]
 
