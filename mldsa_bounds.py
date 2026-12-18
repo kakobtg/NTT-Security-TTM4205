@@ -21,7 +21,6 @@ def to_int32_wrap(x):
 
 
 def montgomery_reduce(a):
-    """Return a * 2^-32 mod q in (-q, q) for |a| <= 2^31 q (ref/reduce.c)."""
     chk(a, INT64, "montgomery input")
     t = to_int32_wrap(to_int32_wrap(a) * QINV)
     return i32((a - t * Q) >> 32)
